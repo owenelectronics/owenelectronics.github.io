@@ -17,6 +17,20 @@ const certGallery = t.certs.items.map((c) => ({
   notes: [],
 }));
 const ch = t.challenge;
+const lead = t.certs.items.findIndex((c) => c.group === 'lead');
+const certGroups = t.certs.groups.map((g) => ({
+  ...g,
+  items: t.certs.items.map((c, i) => ({ ...c, i })).filter((c) => c.group === g.id),
+}));
+// Jerarquía y color de estado de cada proyecto.
+const compact = new Set(['bienestar', 'game']);
+const tone: Record<string, string> = { bienestar: 'proto', game: 'play', agentic: 'wip' };
+const menuLinks = [
+  ['#proyectos', t.nav.projects],
+  ['#desafio', t.nav.challenge],
+  ['#certificaciones', t.nav.certs],
+  ['#experiencia', t.nav.experience],
+];
 ---
 
 <Base lang={t.lang} title={t.meta.title} description={t.meta.description}>
@@ -26,16 +40,22 @@ const ch = t.challenge;
     <div class="wrap nav-in">
       <a class="brand" href={home}>Owen Caminos<i>.</i></a>
       <nav class="nav-links" aria-label={t.a11y.menu}>
-        <a href="#proyectos">{t.nav.projects}</a>
-        <a href="#desafio">{t.nav.challenge}</a>
-        <a href="#certificaciones">{t.nav.certs}</a>
-        <a href="#experiencia">{t.nav.experience}</a>
+        {menuLinks.map(([href, label]) => <a href={href}>{label}</a>)}
       </nav>
       <div class="nav-end">
         <a class="lang" href={t.otherLang.href} title={t.otherLang.title} hreflang={t.otherLang.label.toLowerCase()}>
           {t.otherLang.label}
         </a>
         <a class="btn primary small" href="#contacto">{t.nav.contact}</a>
+        <details class="menu" data-menu>
+          <summary aria-label={t.a11y.menuButton}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16" /><path class="m2" d="M4 16h16" /></svg>
+          </summary>
+          <nav aria-label={t.a11y.menu}>
+            {menuLinks.map(([href, label]) => <a href={href}>{label}</a>)}
+            <a href="#contacto">{t.nav.contact}</a>
+          </nav>
+        </details>
       </div>
     </div>
   </header>
@@ -46,7 +66,10 @@ const ch = t.challenge;
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <h1 class="display"><span>Owen</span><span>Caminos</span><span>Dolhartz</span></h1>
+            <div class="hero-id">
+              <img src="/img/owen-retrato.webp" alt={t.hero.photoAlt} width="640" height="800" fetchpriority="high" />
+              <h1 class="display"><span>Owen</span> <span>Caminos</span> <span>Dolhartz</span></h1>
+            </div>
             <p class="hero-role">{t.hero.role}<b>{t.hero.focus}</b></p>
             <p class="hero-intro">{t.hero.intro}</p>
             <div class="hero-cta">
@@ -55,73 +78,72 @@ const ch = t.challenge;
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
               </a>
               <a class="btn" href={links.cv} download>{t.hero.ctaCv}</a>
+              <span class="icons">
               <a class="icon-link" href={links.github} target="_blank" rel="noopener" aria-label="GitHub">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path></svg>
               </a>
               <a class="icon-link" href={links.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76v5.69h-4v-5.04c0-1.2-.02-2.75-1.78-2.75-1.78 0-2.05 1.31-2.05 2.66v5.13h-4v-11z"></path></svg>
               </a>
+              </span>
             </div>
           </div>
 
-          <div class="portrait">
-            <img src="/img/owen-retrato.webp" alt={t.hero.photoAlt} width="640" height="800" />
-            <dl class="facts mono">
+          <!-- Suite que se ejecuta de verdad -->
+          <section
+            class="suite"
+            aria-labelledby="suite-title"
+            data-suite
+            data-resources={JSON.stringify(suiteResources)}
+            data-other={t.otherLang.href}
+            data-other-lang={t.otherLang.label.toLowerCase()}
+            data-strings={JSON.stringify({ rerun: t.suite.rerun, running: t.suite.running, summary: t.suite.summary, viewport: t.suite.viewport })}
+          >
+            <div class="suite-head">
+              <div>
+                <h2 class="display" id="suite-title">{t.suite.title}</h2>
+                <p>{t.suite.intro}</p>
+              </div>
+              <button class="btn primary" type="button" data-run>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
+                <span>{t.suite.run}</span>
+              </button>
+            </div>
+            <ul class="checks">
               {
-                t.hero.facts.map(([k, v], i) => (
-                  <div>
-                    <dt>{k}</dt>
-                    <dd class={i === 2 ? 'on' : ''}>{v}</dd>
-                  </div>
+                t.suite.checks.map((c) => (
+                  <li class="check" data-check={c.id} data-state="idle">
+                    <i class="st" aria-hidden="true" />
+                    <span>{c.name}</span>
+                    <span class="check-detail mono" />
+                  </li>
                 ))
               }
-            </dl>
-          </div>
+            </ul>
+            <div class="suite-foot mono">
+              <span data-summary role="status">{t.suite.idle}</span>
+              <span>owenelectronics.github.io{home === '/' ? '' : home}</span>
+            </div>
+          </section>
         </div>
 
-        <!-- Suite que se ejecuta de verdad -->
-        <section
-          class="suite"
-          aria-labelledby="suite-title"
-          data-suite
-          data-resources={JSON.stringify(suiteResources)}
-          data-other={t.otherLang.href}
-          data-other-lang={t.otherLang.label.toLowerCase()}
-          data-strings={JSON.stringify({ rerun: t.suite.rerun, running: t.suite.running, summary: t.suite.summary, viewport: t.suite.viewport })}
-        >
-          <div class="suite-head">
-            <div>
-              <h2 class="display" id="suite-title">{t.suite.title}</h2>
-              <p>{t.suite.intro}</p>
-            </div>
-            <button class="btn primary" type="button" data-run>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>
-              <span>{t.suite.run}</span>
-            </button>
-          </div>
-          <ul class="checks">
-            {
-              t.suite.checks.map((c) => (
-                <li class="check" data-check={c.id} data-state="idle">
-                  <i class="st" aria-hidden="true" />
-                  <span>{c.name}</span>
-                  <span class="check-detail mono" />
-                </li>
-              ))
-            }
-          </ul>
-          <div class="suite-foot mono">
-            <span data-summary role="status">{t.suite.idle}</span>
-            <span>owenelectronics.github.io{home === '/' ? '' : home}</span>
-          </div>
-        </section>
+        <dl class="facts">
+          {
+            t.hero.facts.map(([k, v], i) => (
+              <div>
+                <dt>{k}</dt>
+                <dd class={i === 2 ? 'on' : ''}>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </div>
 
     <!-- Resumen -->
     <section class="tc" id="resumen">
       <div class="wrap tc-grid">
-        <div class="tc-id">{t.summary.id}</div>
+        <div class="tc-id"><span>{t.summary.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div>
           <h2 class="display">{t.summary.title}</h2>
           <table class="sum">
@@ -129,7 +151,15 @@ const ch = t.challenge;
               <tr>{t.summary.head.map((h) => <th scope="col">{h}</th>)}</tr>
             </thead>
             <tbody>
-              {t.summary.rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}
+              {
+                t.summary.rows.map(([criterion, result, evidence, href]) => (
+                  <tr>
+                    <td>{criterion}</td>
+                    <td>{result}</td>
+                    <td>{href ? <a href={href}>{evidence}</a> : evidence}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
         </div>
@@ -139,7 +169,7 @@ const ch = t.challenge;
     <!-- Qué hago -->
     <section class="tc" id="que-hago">
       <div class="wrap tc-grid">
-        <div class="tc-id">{t.profile.id}</div>
+        <div class="tc-id"><span>{t.profile.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div>
           <h2 class="display">{t.profile.title}</h2>
           <div class="roles">
@@ -159,21 +189,22 @@ const ch = t.challenge;
     <!-- Proyectos -->
     <section class="tc" id="proyectos">
       <div class="wrap tc-grid">
-        <div class="tc-id">{t.projects.id}</div>
+        <div class="tc-id"><span>{t.projects.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div>
           <h2 class="display">{t.projects.title}</h2>
 
+          <div class="projs">
           {
             t.projects.items.map((p) => {
               const notes = p.images[0]?.notes.length ?? 0;
               return (
-                <article class="proj" id={p.id}>
+                <article class={`proj ${compact.has(p.id) ? 'compact' : ''}`} id={p.id}>
                   <div class="proj-head">
                     <div>
                       <h3 class="display">{p.title}</h3>
                       <p>{p.subtitle}</p>
                     </div>
-                    <span class={`status ${p.wip ? 'wip' : ''}`}>{p.status}</span>
+                    <span class={`status ${tone[p.id] ?? ''}`}>{p.status}</span>
                   </div>
 
                   <div class="proj-body">
@@ -243,6 +274,7 @@ const ch = t.challenge;
               );
             })
           }
+          </div>
 
           <div class="more">
             <h3 class="display">{t.projects.moreTitle}</h3>
@@ -267,7 +299,7 @@ const ch = t.challenge;
     <!-- Encontrá el bug -->
     <section class="tc" id="desafio">
       <div class="wrap tc-grid">
-        <div class="tc-id">{ch.id}</div>
+        <div class="tc-id"><span>{ch.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div>
           <h2 class="display">{ch.title}</h2>
           <p class="lead">{ch.intro}</p>
@@ -382,7 +414,7 @@ const ch = t.challenge;
     <!-- Cómo trabajo -->
     <section class="tc" id="metodo">
       <div class="wrap tc-grid">
-        <div class="tc-id">{t.method.id}</div>
+        <div class="tc-id"><span>{t.method.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div>
           <h2 class="display">{t.method.title}</h2>
           <p class="method-lead display">{t.method.lead}</p>
@@ -404,7 +436,7 @@ const ch = t.challenge;
     <!-- Certificaciones -->
     <section class="tc" id="certificaciones">
       <div class="wrap tc-grid">
-        <div class="tc-id">{t.certs.id}</div>
+        <div class="tc-id"><span>{t.certs.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div data-gallery={JSON.stringify(certGallery)}>
           <h2 class="display">{t.certs.title}</h2>
           <p class="studying">
@@ -412,22 +444,31 @@ const ch = t.challenge;
             <b>{t.certs.studying.title}</b>
             <span>{t.certs.studying.org}</span>
           </p>
+          <article class="cert-lead">
+            <img src="/img/certs/aiam-insignia.webp" alt={t.certs.badgeAlt} width="360" height="329" loading="lazy" decoding="async" />
+            <div>
+              <h3 class="display">{t.certs.items[lead].title}</h3>
+              <p>{t.certs.items[lead].kind}, {t.certs.items[lead].org}. {t.certs.items[lead].date}</p>
+              <p class="cert-id">{t.certs.items[lead].extra}</p>
+              <button class="btn" type="button" data-open={lead}>{t.certs.open}</button>
+            </div>
+          </article>
           {
-            t.certs.items.map((c, i) => (
-              <article class="cert">
-                <button class="cert-thumb" type="button" data-open={i} aria-label={`${t.certs.open}: ${c.title}`}>
-                  <img src={`/img/certs/${c.img}-thumb.webp`} alt={`${c.title}, ${c.org}`} width="360" height="270" loading="lazy" decoding="async" />
-                </button>
-                <div>
-                  <h3>{c.title}</h3>
-                  <p>{c.org}</p>
-                </div>
-                <div class="cert-meta">
-                  <b>{c.kind}</b>
-                  {c.date}
-                  {c.extra && <div>{c.extra}</div>}
-                </div>
-              </article>
+            certGroups.map((g) => (
+              <section class="cert-group">
+                <h3>{g.title}</h3>
+                <ul>
+                  {g.items.map((c) => (
+                    <li>
+                      <button type="button" class="cert" data-open={c.i} aria-label={`${t.certs.open}: ${c.title}, ${c.org}`}>
+                        <span class="cert-name"><b>{c.title}</b><span>{c.org}</span></span>
+                        <span class="cert-meta"><span>{c.kind}{c.extra && `, ${c.extra}`}</span><span>{c.date}</span></span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6" /></svg>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))
           }
           <div class="other">
@@ -443,7 +484,7 @@ const ch = t.challenge;
     <!-- Experiencia -->
     <section class="tc" id="experiencia">
       <div class="wrap tc-grid">
-        <div class="tc-id">{t.experience.id}</div>
+        <div class="tc-id"><span>{t.experience.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div>
           <h2 class="display">{t.experience.title}</h2>
           {
@@ -469,7 +510,7 @@ const ch = t.challenge;
     <!-- Skills -->
     <section class="tc" id="skills">
       <div class="wrap tc-grid">
-        <div class="tc-id">{t.skills.id}</div>
+        <div class="tc-id"><span>{t.skills.id}</span><span class="stamp display" data-stamp data-pass={t.suite.pass} data-fail={t.suite.fail}>{t.suite.pass}</span></div>
         <div>
           <h2 class="display">{t.skills.title}</h2>
           <dl class="skills">
@@ -488,8 +529,9 @@ const ch = t.challenge;
 
     <!-- Contacto -->
     <section class="contact" id="contacto">
-      <div class="wrap">
+      <div class="wrap contact-grid">
         <h2 class="display">{t.contact.title}</h2>
+        <div>
         <p>{t.contact.text}</p>
         <a class="contact-mail" href={`mailto:${links.email}`}>{links.email}</a>
         <div class="contact-actions">
@@ -497,6 +539,7 @@ const ch = t.challenge;
           <a class="btn" href={links.linkedin} target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn" href={links.github} target="_blank" rel="noopener">GitHub</a>
           <a class="btn" href={links.cv} download>{t.contact.cv}</a>
+        </div>
         </div>
       </div>
     </section>
@@ -531,19 +574,59 @@ const ch = t.challenge;
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
     // ---------- Sección activa en el menú ----------
-    const navLinks = $$<HTMLAnchorElement>('.nav-links a');
+    const navLinks = $$<HTMLAnchorElement>('.nav-links a, .menu nav a');
     const spy = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+          if (!e.isIntersecting) continue;
+          navLinks.forEach((a) => {
+            const on = a.getAttribute('href') === `#${e.target.id}`;
+            a.classList.toggle('active', on);
+            if (on) a.setAttribute('aria-current', 'true');
+            else a.removeAttribute('aria-current');
+          });
         }
       },
       { rootMargin: '-40% 0px -55% 0px' },
     );
-    navLinks.forEach((a) => {
-      const target = document.querySelector(a.getAttribute('href') ?? '');
-      if (target) spy.observe(target);
-    });
+    // Se observan todas las secciones: al entrar en una que no está en el menú, no queda ninguna marcada.
+    $$('.hero, .tc, .contact').forEach((s) => spy.observe(s));
+
+    // ---------- Menú en pantallas chicas ----------
+    const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+    if (menu) {
+      menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+      document.addEventListener('click', (ev) => {
+        if (menu.open && !menu.contains(ev.target as Node)) menu.open = false;
+      });
+      document.addEventListener('keydown', (ev) => {
+        if (ev.key !== 'Escape' || !menu.open) return;
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      });
+    }
+
+    // ---------- Sello de cada sección: revisa de verdad su contenido al llegar ----------
+    const sectionOk = (s: HTMLElement) => {
+      const links = $$<HTMLAnchorElement>('a[href^="#"]', s).every((a) => document.querySelector(a.getAttribute('href')!));
+      const images = $$<HTMLImageElement>('img', s).every((i) => i.hasAttribute('alt') && !(i.currentSrc && i.complete && i.naturalWidth === 0));
+      const fits = s.scrollWidth <= document.documentElement.clientWidth;
+      return $$('h2', s).length === 1 && links && images && fits;
+    };
+    const stamper = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          stamper.unobserve(e.target);
+          const stamp = e.target.querySelector<HTMLElement>('[data-stamp]')!;
+          const ok = sectionOk(e.target as HTMLElement);
+          stamp.textContent = (ok ? stamp.dataset.pass : stamp.dataset.fail) ?? '';
+          stamp.dataset.state = ok ? 'pass' : 'fail';
+        }
+      },
+      { rootMargin: '0px 0px -45% 0px' },
+    );
+    $$('.tc').forEach((s) => stamper.observe(s));
 
     // ---------- Suite: verificaciones reales sobre esta página ----------
     const suite = document.querySelector<HTMLElement>('[data-suite]');

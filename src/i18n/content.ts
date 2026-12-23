@@ -59,13 +59,13 @@ export const es = {
   },
   suite: {
     title: 'Probá este sitio',
-    intro: 'No es una animación. El botón corre ocho verificaciones reales en tu navegador, sobre esta misma página.',
+    intro: 'No es una animación. El botón corre ocho verificaciones reales en tu navegador, sobre esta misma página. Además, cada sección se revisa sola cuando llegás a ella.',
     run: 'Ejecutar pruebas',
     rerun: 'Ejecutar de nuevo',
     running: 'Ejecutando',
     idle: 'Sin ejecutar',
-    pass: 'pasó',
-    fail: 'falló',
+    pass: 'Pasó',
+    fail: 'Falló',
     summary: '{p} pasaron · {f} fallaron · {ms} ms',
     viewport: 'ancho de pantalla',
     checks: [
@@ -88,7 +88,7 @@ export const es = {
       ['Análisis funcional', 'Más de 50 épicas y 100 historias validadas', 'Federación Patronal Seguros'],
       ['Mejora de procesos', 'De 1 hora a 10 minutos', 'CapMan, en DirecTV'],
       ['Software entregado', '2 ERPs a medida para clientes', 'Estampados Pro y Clariz Viste'],
-      ['Formación en IA', 'AI Agent Manager y Claude Code in Action', 'Ver certificaciones'],
+      ['Formación en IA', 'AI Agent Manager y Claude Code in Action', 'Ver certificaciones', '#certificaciones'],
     ],
   },
   profile: {
@@ -120,7 +120,6 @@ export const es = {
       {
         id: 'estampados',
         status: 'En producción',
-        wip: false,
         title: 'Estampados Pro',
         subtitle: 'ERP a medida para un taller de estampado',
         problem:
@@ -148,7 +147,6 @@ export const es = {
       {
         id: 'clariz',
         status: 'Desplegado para el cliente',
-        wip: false,
         title: 'Clariz Viste',
         subtitle: 'ERP textil y punto de venta',
         problem:
@@ -179,7 +177,6 @@ export const es = {
       {
         id: 'bienestar',
         status: 'Prototipo para cliente',
-        wip: false,
         title: 'Bienestar Corpo',
         subtitle: 'Backoffice para un centro de estética',
         problem:
@@ -203,7 +200,6 @@ export const es = {
       {
         id: 'game',
         status: 'Jugable',
-        wip: false,
         title: 'Invasión de drones',
         subtitle: 'Un juego de navegador, para jugar ahora',
         problem:
@@ -221,7 +217,6 @@ export const es = {
       {
         id: 'agentic',
         status: 'En construcción',
-        wip: true,
         title: 'QA agéntico con reportes en vivo',
         subtitle: 'De la historia de usuario al reporte publicado',
         problem:
@@ -256,7 +251,7 @@ export const es = {
     id: 'TC-04',
     title: 'Encontrá el bug',
     intro:
-      'Este formulario tiene cinco errores plantados. Usalo como lo usaría cualquiera, o como lo usaría un tester. Cada error que provoques aparece reportado a la derecha, tal como lo escribiría yo.',
+      'Este formulario tiene cinco errores plantados. Usalo como lo usaría cualquiera, o como lo usaría un tester. Cada error que provoques aparece reportado en la lista de bugs, tal como lo escribiría yo.',
     formTitle: 'Reserva de taller',
     formNote: 'Formulario de práctica: no envía ni guarda nada.',
     name: 'Nombre',
@@ -350,10 +345,16 @@ export const es = {
     id: 'TC-06',
     title: 'Certificaciones',
     open: 'Ver certificado',
+    badgeAlt: 'Insignia AI Agent Manager de Certiprof',
+    groups: [
+      { id: 'ai', title: 'Inteligencia artificial' },
+      { id: 'analysis', title: 'Análisis y datos' },
+      { id: 'security', title: 'Seguridad' },
+    ],
     studying: { label: 'En curso', title: 'Carrera de Consultor en IA', org: 'EducaciónIT' },
     items: [
       {
-        img: 'aiam', w: 1500, h: 1061,
+        group: 'lead', img: 'aiam', w: 1500, h: 1061,
         title: 'AI Agent Manager (AIAM)',
         org: 'Certiprof',
         kind: 'Certificación profesional',
@@ -361,7 +362,23 @@ export const es = {
         extra: 'ID CP455671149 · vigente hasta noviembre de 2029',
       },
       {
-        img: 'claude-code', w: 1287, h: 994,
+        group: 'analysis', img: 'business-analysis', w: 1500, h: 1159,
+        title: 'Business Analysis',
+        org: 'EducaciónIT',
+        kind: 'Curso aprobado',
+        date: 'Diciembre de 2026',
+        extra: '18 horas',
+      },
+      {
+        group: 'ai', img: 'google-ai-studio', w: 1500, h: 1159,
+        title: 'Google AI Studio con Antigravity',
+        org: 'EducaciónIT',
+        kind: 'Curso aprobado',
+        date: 'Diciembre de 2026',
+        extra: '12 horas',
+      },
+      {
+        group: 'ai', img: 'claude-code', w: 1287, h: 994,
         title: 'Claude Code in Action',
         org: 'Anthropic',
         kind: 'Curso completado',
@@ -369,7 +386,7 @@ export const es = {
         extra: '',
       },
       {
-        img: 'ia-productividad', w: 1500, h: 1159,
+        group: 'ai', img: 'ia-productividad', w: 1500, h: 1159,
         title: 'Inteligencia Artificial y Productividad',
         org: 'EducaciónIT',
         kind: 'Curso aprobado',
@@ -377,7 +394,15 @@ export const es = {
         extra: '18 horas',
       },
       {
-        img: 'hacking-etico', w: 1500, h: 1159,
+        group: 'analysis', img: 'bases-de-datos-sql', w: 1500, h: 1159,
+        title: 'Introducción a Bases de Datos y SQL',
+        org: 'EducaciónIT',
+        kind: 'Curso aprobado',
+        date: 'Noviembre de 2026',
+        extra: '18 horas',
+      },
+      {
+        group: 'security', img: 'hacking-etico', w: 1500, h: 1159,
         title: 'Hacking Ético: de 0 a hackear aplicaciones',
         org: 'BIG school',
         kind: 'Asistencia',
@@ -445,6 +470,7 @@ export const es = {
   a11y: {
     skip: 'Saltar al contenido',
     menu: 'Secciones',
+    menuButton: 'Menú',
     close: 'Cerrar',
     prev: 'Anterior',
     next: 'Siguiente',
@@ -481,13 +507,13 @@ export const en: Content = {
   },
   suite: {
     title: 'Test this site',
-    intro: 'This is not an animation. The button runs eight real checks in your browser, on this very page.',
+    intro: 'This is not an animation. The button runs eight real checks in your browser, on this very page. Each section also checks itself when you reach it.',
     run: 'Run tests',
     rerun: 'Run again',
     running: 'Running',
     idle: 'Not run',
-    pass: 'passed',
-    fail: 'failed',
+    pass: 'Passed',
+    fail: 'Failed',
     summary: '{p} passed · {f} failed · {ms} ms',
     viewport: 'screen width',
     checks: [
@@ -510,7 +536,7 @@ export const en: Content = {
       ['Functional analysis', 'Over 50 epics and 100 stories validated', 'Federación Patronal Seguros'],
       ['Process improvement', 'From 1 hour to 10 minutes', 'CapMan, at DirecTV'],
       ['Software delivered', '2 custom ERPs for clients', 'Estampados Pro and Clariz Viste'],
-      ['AI training', 'AI Agent Manager and Claude Code in Action', 'See certifications'],
+      ['AI training', 'AI Agent Manager and Claude Code in Action', 'See certifications', '#certificaciones'],
     ],
   },
   profile: {
@@ -542,7 +568,6 @@ export const en: Content = {
       {
         id: 'estampados',
         status: 'In production',
-        wip: false,
         title: 'Estampados Pro',
         subtitle: 'Custom ERP for a garment printing workshop',
         problem:
@@ -570,7 +595,6 @@ export const en: Content = {
       {
         id: 'clariz',
         status: 'Deployed for the client',
-        wip: false,
         title: 'Clariz Viste',
         subtitle: 'Textile ERP and point of sale',
         problem:
@@ -601,7 +625,6 @@ export const en: Content = {
       {
         id: 'bienestar',
         status: 'Client prototype',
-        wip: false,
         title: 'Bienestar Corpo',
         subtitle: 'Backoffice for a beauty center',
         problem:
@@ -625,7 +648,6 @@ export const en: Content = {
       {
         id: 'game',
         status: 'Playable',
-        wip: false,
         title: 'Invasión de drones',
         subtitle: 'A browser game you can play right now',
         problem:
@@ -643,7 +665,6 @@ export const en: Content = {
       {
         id: 'agentic',
         status: 'In progress',
-        wip: true,
         title: 'Agentic QA with live reports',
         subtitle: 'From user story to published report',
         problem:
@@ -678,7 +699,7 @@ export const en: Content = {
     id: 'TC-04',
     title: 'Find the bug',
     intro:
-      'This form has five planted defects. Use it the way anyone would, or the way a tester would. Every defect you trigger shows up reported on the right, the way I would write it.',
+      'This form has five planted defects. Use it the way anyone would, or the way a tester would. Every defect you trigger shows up in the bug list, the way I would write it.',
     formTitle: 'Workshop booking',
     formNote: 'Practice form: it does not send or store anything.',
     name: 'Name',
@@ -772,10 +793,16 @@ export const en: Content = {
     id: 'TC-06',
     title: 'Certifications',
     open: 'View certificate',
+    badgeAlt: 'Certiprof AI Agent Manager badge',
+    groups: [
+      { id: 'ai', title: 'Artificial intelligence' },
+      { id: 'analysis', title: 'Analysis and data' },
+      { id: 'security', title: 'Security' },
+    ],
     studying: { label: 'In progress', title: 'AI Consultant program', org: 'EducaciónIT' },
     items: [
       {
-        img: 'aiam', w: 1500, h: 1061,
+        group: 'lead', img: 'aiam', w: 1500, h: 1061,
         title: 'AI Agent Manager (AIAM)',
         org: 'Certiprof',
         kind: 'Professional certification',
@@ -783,7 +810,23 @@ export const en: Content = {
         extra: 'ID CP455671149 · valid until November 2029',
       },
       {
-        img: 'claude-code', w: 1287, h: 994,
+        group: 'analysis', img: 'business-analysis', w: 1500, h: 1159,
+        title: 'Business Analysis',
+        org: 'EducaciónIT',
+        kind: 'Course passed',
+        date: 'December 2026',
+        extra: '18 hours',
+      },
+      {
+        group: 'ai', img: 'google-ai-studio', w: 1500, h: 1159,
+        title: 'Google AI Studio with Antigravity',
+        org: 'EducaciónIT',
+        kind: 'Course passed',
+        date: 'December 2026',
+        extra: '12 hours',
+      },
+      {
+        group: 'ai', img: 'claude-code', w: 1287, h: 994,
         title: 'Claude Code in Action',
         org: 'Anthropic',
         kind: 'Course completed',
@@ -791,7 +834,7 @@ export const en: Content = {
         extra: '',
       },
       {
-        img: 'ia-productividad', w: 1500, h: 1159,
+        group: 'ai', img: 'ia-productividad', w: 1500, h: 1159,
         title: 'Artificial Intelligence and Productivity',
         org: 'EducaciónIT',
         kind: 'Course passed',
@@ -799,7 +842,15 @@ export const en: Content = {
         extra: '18 hours',
       },
       {
-        img: 'hacking-etico', w: 1500, h: 1159,
+        group: 'analysis', img: 'bases-de-datos-sql', w: 1500, h: 1159,
+        title: 'Introduction to Databases and SQL',
+        org: 'EducaciónIT',
+        kind: 'Course passed',
+        date: 'November 2026',
+        extra: '18 hours',
+      },
+      {
+        group: 'security', img: 'hacking-etico', w: 1500, h: 1159,
         title: 'Ethical Hacking: from zero to hacking applications',
         org: 'BIG school',
         kind: 'Attendance',
@@ -867,6 +918,7 @@ export const en: Content = {
   a11y: {
     skip: 'Skip to content',
     menu: 'Sections',
+    menuButton: 'Menu',
     close: 'Close',
     prev: 'Previous',
     next: 'Next',
